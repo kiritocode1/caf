@@ -170,8 +170,33 @@ const Page = () => {
 				{/* Stage */}
 				<div className="relative mx-auto mt-12 grid w-full place-items-center">
 					{/* Surrounding product cards (placeholders) */}
-					<div className="pointer-events-none absolute -left-6 top-12 hidden rotate-[-12deg] md:block">
-						<div className="h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
+					<div className="absolute -left-6 top-12 hidden rotate-[-12deg] md:block">
+						<div className="relative h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
+							<button
+								type="button"
+								className="group absolute right-2 top-2 flex h-7 w-7 items-center justify-center"
+								onClick={(e) => e.currentTarget.classList.toggle("is-liked")}
+								aria-label="Like"
+							>
+								<svg
+									viewBox="0 0 24 24"
+									className="h-4 w-4 text-red-500 transition-transform duration-300 group-[.is-liked]:scale-125"
+									aria-hidden="true"
+								>
+									<path
+										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="1.8"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+									/>
+									<path
+										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
+										className="fill-red-500 opacity-0 transition-opacity duration-300 group-[.is-liked]:opacity-100"
+									/>
+								</svg>
+							</button>
 							<Image
 								src="/assets/ui/shirt.png"
 								alt="Shirt"
@@ -181,8 +206,33 @@ const Page = () => {
 							/>
 						</div>
 					</div>
-					<div className="pointer-events-none absolute left-0 bottom-8 hidden rotate-[-8deg] md:block">
-						<div className="h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
+					<div className="absolute left-0 bottom-8 hidden rotate-[-8deg] md:block">
+						<div className="relative h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
+							<button
+								type="button"
+								className="group absolute right-2 top-2 flex h-7 w-7 items-center justify-center"
+								onClick={(e) => e.currentTarget.classList.toggle("is-liked")}
+								aria-label="Like"
+							>
+								<svg
+									viewBox="0 0 24 24"
+									className="h-4 w-4 text-red-500 transition-transform duration-300 group-[.is-liked]:scale-125"
+									aria-hidden="true"
+								>
+									<path
+										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="1.8"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+									/>
+									<path
+										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
+										className="fill-red-500 opacity-0 transition-opacity duration-300 group-[.is-liked]:opacity-100"
+									/>
+								</svg>
+							</button>
 							<Image
 								src="/assets/ui/pant.png"
 								alt="Pants"
@@ -192,8 +242,33 @@ const Page = () => {
 							/>
 						</div>
 					</div>
-					<div className="pointer-events-none absolute -right-6 top-10 hidden rotate-[12deg] md:block">
-						<div className="h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
+					<div className="absolute -right-6 top-10 hidden rotate-[12deg] md:block">
+						<div className="relative h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
+							<button
+								type="button"
+								className="group absolute right-2 top-2 flex h-7 w-7 items-center justify-center"
+								onClick={(e) => e.currentTarget.classList.toggle("is-liked")}
+								aria-label="Like"
+							>
+								<svg
+									viewBox="0 0 24 24"
+									className="h-4 w-4 text-red-500 transition-transform duration-300 group-[.is-liked]:scale-125"
+									aria-hidden="true"
+								>
+									<path
+										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="1.8"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+									/>
+									<path
+										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
+										className="fill-red-500 opacity-0 transition-opacity duration-300 group-[.is-liked]:opacity-100"
+									/>
+								</svg>
+							</button>
 							<Image
 								src="/assets/ui/shoes.png"
 								alt="Shoes"
@@ -203,8 +278,33 @@ const Page = () => {
 							/>
 						</div>
 					</div>
-					<div className="pointer-events-none absolute right-0 bottom-6 hidden rotate-[8deg] md:block">
-						<div className="h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
+					<div className="absolute right-0 bottom-6 hidden rotate-[8deg] md:block">
+						<div className="relative h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
+							<button
+								type="button"
+								className="group absolute right-2 top-2 flex h-7 w-7 items-center justify-center"
+								onClick={(e) => e.currentTarget.classList.toggle("is-liked")}
+								aria-label="Like"
+							>
+								<svg
+									viewBox="0 0 24 24"
+									className="h-4 w-4 text-red-500 transition-transform duration-300 group-[.is-liked]:scale-125"
+									aria-hidden="true"
+								>
+									<path
+										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="1.8"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+									/>
+									<path
+										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
+										className="fill-red-500 opacity-0 transition-opacity duration-300 group-[.is-liked]:opacity-100"
+									/>
+								</svg>
+							</button>
 							<Image
 								src="/assets/ui/watch.png"
 								alt="Watch"

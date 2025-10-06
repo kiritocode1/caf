@@ -19,3 +19,4 @@
 -   Added "Visualize Before You Buy" AR try-on section after How CAF Works; includes centered frame, rotated side cards as placeholders, category pills, and CTA.
 -   Wired up AR section with images from `/public/assets/ui/` (guy.png center, shirt/pant/shoes/watch around) replacing placeholders.
 -   Tightened side AR cards by removing inner padding (`p-0`) so images fill the card edge-to-edge.
+-   Added non-interactive heart buttons to the four side AR cards (top-right in each card) to match Instagram-like like UI.
