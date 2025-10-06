@@ -189,3 +189,110 @@ body {
 	background: radial-gradient(120% 120% at 0% 100%, color-mix(in oklch, var(--color-secondary) 26%, transparent) 0%, transparent 58%),
 		radial-gradient(70% 70% at 6% 106%, color-mix(in oklch, var(--accent) 18%, transparent) 0%, transparent 52%);
 }
+
+/* Like Button Animations */
+:root {
+	--animation-duration-fast: 0.2s;
+	--animation-duration-normal: 0.4s;
+	--animation-duration-slow: 0.6s;
+	--animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+	--animation-easing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes heartBeat {
+	0% { transform: scale(1); }
+	14% { transform: scale(1.3); }
+	28% { transform: scale(1); }
+	42% { transform: scale(1.15); }
+	70% { transform: scale(1); }
+}
+
+@keyframes heartPulse {
+	0% { transform: scale(1); opacity: 1; }
+	50% { transform: scale(1.1); opacity: 0.8; }
+	100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes heartBounce {
+	0% { transform: scale(1) rotate(0deg); }
+	25% { transform: scale(1.1) rotate(-5deg); }
+	50% { transform: scale(1.2) rotate(0deg); }
+	75% { transform: scale(1.1) rotate(5deg); }
+	100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes heartFloat {
+	0%, 100% { transform: translateY(0px); }
+	50% { transform: translateY(-2px); }
+}
+
+/* Like Button Animation Classes */
+.like-button {
+	transition: all var(--animation-duration-fast) var(--animation-easing);
+	/* Use will-change sparingly - only when animating */
+	will-change: auto;
+}
+
+.like-button.is-animating {
+	will-change: transform;
+}
+
+.like-button:hover:not(.is-animating) {
+	will-change: transform;
+}
+
+.like-button:hover:not(.is-animating) {
+	animation: heartFloat 2s ease-in-out infinite;
+}
+
+.like-button.animate-like {
+	animation: heartBeat var(--animation-duration-slow) var(--animation-easing-bounce);
+}
+
+.like-button.animate-unlike {
+	animation: heartBounce var(--animation-duration-normal) var(--animation-easing-bounce);
+}
+
+.like-button:active:not(.is-animating) {
+	animation: heartPulse var(--animation-duration-fast) var(--animation-easing);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+	/* Disable all animations for users who prefer reduced motion */
+	.like-button {
+		animation: none !important;
+	}
+	
+	.like-button:hover {
+		transform: scale(1.05);
+		transition: transform var(--animation-duration-fast) var(--animation-easing);
+	}
+	
+	.like-button.animate-like,
+	.like-button.animate-unlike {
+		animation: none !important;
+		transform: scale(1.1);
+		transition: transform var(--animation-duration-fast) var(--animation-easing);
+	}
+	
+	/* Ensure focus indicators are still visible */
+	.like-button:focus-visible {
+		outline: 2px solid var(--color-ring);
+		outline-offset: 2px;
+	}
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+	.like-button {
+		border: 1px solid currentColor;
+	}
+}
+
+/* Focus management for accessibility */
+.like-button:focus-visible {
+	outline: 2px solid var(--color-ring);
+	outline-offset: 2px;
+	border-radius: 50%;
+}

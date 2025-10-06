@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { LikeButton } from "@/components/ui/like-button";
 
 const HeroDesktop = () => {
 	return (
@@ -172,31 +173,7 @@ const Page = () => {
 					{/* Surrounding product cards (placeholders) */}
 					<div className="absolute -left-6 top-12 hidden rotate-[-12deg] md:block">
 						<div className="relative h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
-							<button
-								type="button"
-								className="group absolute right-2 top-2 flex h-7 w-7 items-center justify-center"
-								onClick={(e) => e.currentTarget.classList.toggle("is-liked")}
-								aria-label="Like"
-							>
-								<svg
-									viewBox="0 0 24 24"
-									className="h-4 w-4 text-red-500 transition-transform duration-300 group-[.is-liked]:scale-125"
-									aria-hidden="true"
-								>
-									<path
-										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="1.8"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									/>
-									<path
-										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
-										className="fill-red-500 opacity-0 transition-opacity duration-300 group-[.is-liked]:opacity-100"
-									/>
-								</svg>
-							</button>
+							<LikeButton aria-label="Like shirt" />
 							<Image
 								src="/assets/ui/shirt.png"
 								alt="Shirt"
@@ -208,31 +185,7 @@ const Page = () => {
 					</div>
 					<div className="absolute left-0 bottom-8 hidden rotate-[-8deg] md:block">
 						<div className="relative h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
-							<button
-								type="button"
-								className="group absolute right-2 top-2 flex h-7 w-7 items-center justify-center"
-								onClick={(e) => e.currentTarget.classList.toggle("is-liked")}
-								aria-label="Like"
-							>
-								<svg
-									viewBox="0 0 24 24"
-									className="h-4 w-4 text-red-500 transition-transform duration-300 group-[.is-liked]:scale-125"
-									aria-hidden="true"
-								>
-									<path
-										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="1.8"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									/>
-									<path
-										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
-										className="fill-red-500 opacity-0 transition-opacity duration-300 group-[.is-liked]:opacity-100"
-									/>
-								</svg>
-							</button>
+							<LikeButton aria-label="Like pants" />
 							<Image
 								src="/assets/ui/pant.png"
 								alt="Pants"
@@ -244,31 +197,7 @@ const Page = () => {
 					</div>
 					<div className="absolute -right-6 top-10 hidden rotate-[12deg] md:block">
 						<div className="relative h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
-							<button
-								type="button"
-								className="group absolute right-2 top-2 flex h-7 w-7 items-center justify-center"
-								onClick={(e) => e.currentTarget.classList.toggle("is-liked")}
-								aria-label="Like"
-							>
-								<svg
-									viewBox="0 0 24 24"
-									className="h-4 w-4 text-red-500 transition-transform duration-300 group-[.is-liked]:scale-125"
-									aria-hidden="true"
-								>
-									<path
-										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="1.8"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									/>
-									<path
-										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
-										className="fill-red-500 opacity-0 transition-opacity duration-300 group-[.is-liked]:opacity-100"
-									/>
-								</svg>
-							</button>
+							<LikeButton aria-label="Like shoes" />
 							<Image
 								src="/assets/ui/shoes.png"
 								alt="Shoes"
@@ -280,31 +209,7 @@ const Page = () => {
 					</div>
 					<div className="absolute right-0 bottom-6 hidden rotate-[8deg] md:block">
 						<div className="relative h-48 w-40 overflow-hidden rounded-2xl border bg-card p-0 shadow-md">
-							<button
-								type="button"
-								className="group absolute right-2 top-2 flex h-7 w-7 items-center justify-center"
-								onClick={(e) => e.currentTarget.classList.toggle("is-liked")}
-								aria-label="Like"
-							>
-								<svg
-									viewBox="0 0 24 24"
-									className="h-4 w-4 text-red-500 transition-transform duration-300 group-[.is-liked]:scale-125"
-									aria-hidden="true"
-								>
-									<path
-										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="1.8"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									/>
-									<path
-										d="M16.5 3.5c-1.74 0-3.41 1.01-4.16 2.5-.75-1.49-2.42-2.5-4.16-2.5C5 3.5 3 5.5 3 8c0 3.78 3.4 6.86 8.55 11.53L12 20.35l.45-.42C17.6 14.86 21 11.78 21 8c0-2.5-2-4.5-4.5-4.5Z"
-										className="fill-red-500 opacity-0 transition-opacity duration-300 group-[.is-liked]:opacity-100"
-									/>
-								</svg>
-							</button>
+							<LikeButton aria-label="Like watch" />
 							<Image
 								src="/assets/ui/watch.png"
 								alt="Watch"
@@ -359,6 +264,113 @@ const Page = () => {
 					</div>
 				</div>
 			</section>
+
+			{/* Why CAF Section */}
+			<section className="relative mx-auto w-full max-w-7xl px-6 py-24">
+				<div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-purple-900 p-8 md:p-12 lg:p-16">
+					{/* Background gradient effects */}
+					<div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-blue-500/10" />
+					<div className="pointer-events-none absolute -right-32 -top-32 h-64 w-64 rounded-full bg-purple-500/20 blur-3xl" />
+					<div className="pointer-events-none absolute -bottom-32 -left-32 h-64 w-64 rounded-full bg-blue-500/20 blur-3xl" />
+
+					<div className="relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
+						{/* Left content */}
+						<div className="flex flex-col justify-center">
+							<h2 className="text-3xl font-extrabold text-white md:text-4xl lg:text-5xl">
+								Why CAF?
+							</h2>
+							<p className="mt-6 text-lg text-slate-300 md:text-xl">
+								CAF's smart algorithm learns your preferences through a detailed style quiz, delivering personalized outfit suggestions tailored to your body, taste, and occasion.
+							</p>
+							<div className="mt-8">
+								<Button className="rounded-full bg-white px-8 py-6 text-slate-900 hover:bg-slate-100">
+									Start Style Quiz
+								</Button>
+							</div>
+						</div>
+
+						{/* Right grid of feature cards */}
+						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							{/* AI-Powered Styling */}
+							<div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-6">
+								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/20">
+									<svg className="h-6 w-6 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+									</svg>
+								</div>
+								<h3 className="text-lg font-semibold text-white">AI-Powered Styling</h3>
+								<p className="mt-2 text-sm text-slate-300">
+									Uses AI to learn your style, body type, and occasions.
+								</p>
+								<button className="mt-4 flex items-center text-sm text-purple-300 hover:text-purple-200">
+									Take the Style Quiz
+									<svg className="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+									</svg>
+								</button>
+							</div>
+
+							{/* Inclusive for Body */}
+							<div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-6">
+								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-pink-500/20">
+									<svg className="h-6 w-6 text-pink-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+									</svg>
+								</div>
+								<h3 className="text-lg font-semibold text-white">Inclusive for Body</h3>
+								<p className="mt-2 text-sm text-slate-300">
+									Celebrates all shapes, sizes, and tones with flattering looks.
+								</p>
+								<button className="mt-4 flex items-center text-sm text-pink-300 hover:text-pink-200">
+									See How It Works
+									<svg className="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+									</svg>
+								</button>
+							</div>
+
+							{/* Occasion-Outfits */}
+							<div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-6">
+								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/20">
+									<svg className="h-6 w-6 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+									</svg>
+								</div>
+								<h3 className="text-lg font-semibold text-white">Occasion-Outfits</h3>
+								<p className="mt-2 text-sm text-slate-300">
+									Helps you dress with purpose for any event or day.
+								</p>
+								<button className="mt-4 flex items-center text-sm text-blue-300 hover:text-blue-200">
+									Shop by Occasion
+									<svg className="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+									</svg>
+								</button>
+							</div>
+
+							{/* Fits Your Budget */}
+							<div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 p-6">
+								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-green-500/20">
+									<svg className="h-6 w-6 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+									</svg>
+								</div>
+								<h3 className="text-lg font-semibold text-white">Fits Your Budget</h3>
+								<p className="mt-2 text-sm text-slate-300">
+									Filters outfits by budget so you look great affordably.
+								</p>
+								<button className="mt-4 flex items-center text-sm text-green-300 hover:text-green-200">
+									Set Your Budget Preferences
+									<svg className="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+									</svg>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
 		</div>
 	);
 };
