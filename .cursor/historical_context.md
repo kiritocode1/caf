@@ -14,3 +14,8 @@
 -   Increased blob size across breakpoints in `src/app/page.tsx` (640/820/1100).
 -   Boosted blob intensity and size; layered secondary (48%) + accent (22%) radial gradients in `src/app/page.tsx`.
 -   Increased pink accent to 32% and slightly repositioned/expanded the accent gradient in `src/app/page.tsx`.
+-   Added "How CAF Works" section after `HeroDesktop` in `src/app/page.tsx` with three cards and copy matching the mock.
+-   Replaced emoji placeholders with PNG icons at `/public/assets/icons/{1,2,3}.png` in the How CAF Works section.
+-   Added "Visualize Before You Buy" AR try-on section after How CAF Works; includes centered frame, rotated side cards as placeholders, category pills, and CTA.
+-   Wired up AR section with images from `/public/assets/ui/` (guy.png center, shirt/pant/shoes/watch around) replacing placeholders.
+-   Tightened side AR cards by removing inner padding (`p-0`) so images fill the card edge-to-edge.
