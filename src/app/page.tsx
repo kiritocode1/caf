@@ -76,15 +76,22 @@ const Page = () => {
 						</div>
 					</div>
 
-					{/* Right phone mock */}
-					<div className="relative flex h-[520px] items-center justify-center md:h-[600px]">
+					{/* Right phone mock (cropped at page edge) */}
+					<div className="relative flex h-[520px] items-center justify-end md:h-[600px]">
 						{/* soft gradient blob */}
-						<div className="absolute left-1/2 top-1/2 -z-10 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-[48px] bg-[radial-gradient(60%_60%_at_50%_40%,theme(colors.secondary)/25%,transparent_70%)] blur-0 md:h-[640px] md:w-[640px]" />
+						<div
+							className="pointer-events-none absolute left-[60%] top-1/2 z-0 h-[640px] w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-[48px] blur-0 md:h-[820px] md:w-[820px] lg:h-[1100px] lg:w-[1100px]"
+							style={{
+								background:
+									"radial-gradient(70% 70% at 50% 40%, color-mix(in oklch, var(--color-secondary) 48%, transparent) 0%, transparent 72%), " +
+									"radial-gradient(48% 48% at 36% 64%, color-mix(in oklch, var(--color-accent) 32%, transparent) 0%, transparent 62%)",
+							}}
+						/>
 						<Image
 							src="/assets/Hero.png"
 							alt="Phone showing outfits"
 							priority
-							className="h-auto w-[320px] md:w-[360px]"
+							className="relative z-10 h-auto w-[320px] translate-x-6 md:w-[360px] lg:w-[1450px] lg:translate-y-42  lg:translate-x-44"
 							width={720}
 							height={1280}
 						/>
