@@ -280,7 +280,7 @@ const Page = () => {
 								Why CAF?
 							</h2>
 							<p className="mt-6 text-lg text-slate-300 md:text-xl">
-								CAF's smart algorithm learns your preferences through a detailed style quiz, delivering personalized outfit suggestions tailored to your body, taste, and occasion.
+								CAF&apos;s smart algorithm learns your preferences through a detailed style quiz, delivering personalized outfit suggestions tailored to your body, taste, and occasion.
 							</p>
 							<div className="mt-8">
 								<Button className="rounded-full bg-white px-8 py-6 text-slate-900 hover:bg-slate-100">
