@@ -116,7 +116,6 @@ const StyleQuizPage = () => {
 	}
 
 	function Connector({ progress }: { progress: number }) {
-		const baseColor = "#e5e7eb"; // neutral-200
 		const ref = useRef<HTMLDivElement | null>(null);
 		useEffect(() => {
 			if (!ref.current) return;
@@ -127,7 +126,7 @@ const StyleQuizPage = () => {
 				<div
 					className="h-full w-full"
 					style={{
-						backgroundImage: `repeating-linear-gradient(90deg, ${baseColor} 0 8px, transparent 8px 16px)`,
+						backgroundImage: `repeating-linear-gradient(90deg, #ec4899 0 8px, transparent 8px 16px)`,
 					}}
 				/>
 				<motion.div
