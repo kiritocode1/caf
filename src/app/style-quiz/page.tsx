@@ -10,8 +10,9 @@ import { motion } from "framer-motion";
 import gsap from "gsap";
 
 type BasicProfile = {
-	fullName: string;
-	email: string;
+	gender: string;
+	ageGroup: string;
+	occupation: string;
 };
 
 type Appearance = {
@@ -31,21 +32,24 @@ type FormData = {
 };
 
 const initialData: FormData = {
-	basic: { fullName: "", email: "" },
+	basic: { gender: "female", ageGroup: "", occupation: "" },
 	appearance: { heightCm: "", bodyType: "" },
 	style: { favoriteColors: "", preferredFit: "" },
 };
 
 const steps = [
-	{ key: "basic", label: "Basic Profile" },
+	{ key: "basic", label: "Tell Us about Yourself" },
 	{ key: "appearance", label: "Your Appearance" },
 	{ key: "style", label: "Style Preferences" },
 ] as const;
 
+const ageGroups = ["<18", "18 - 25", "26 - 35", "36 - 45", "45+"];
+const occupations = ["College Student", "Working Professional", "School Student", "Parent", "Other"];
+
 type StepKey = (typeof steps)[number]["key"];
 
 function isBasicDone(basic: BasicProfile) {
-	return basic.fullName.trim().length > 0 && basic.email.trim().length > 4;
+	return basic.gender.trim().length > 0 && basic.ageGroup.trim().length > 0 && basic.occupation.trim().length > 0;
 }
 
 function isAppearanceDone(appearance: Appearance) {
@@ -174,33 +178,137 @@ const StyleQuizPage = () => {
 
 			<Card>
 				<CardHeader>
-					<CardTitle>
-						{currentKey === "basic" && "Help us visualize you better"}
+					<CardTitle className="text-center text-2xl">
+						{currentKey === "basic" && "Tell Us about Yourself"}
 						{currentKey === "appearance" && "Tell us about your appearance"}
 						{currentKey === "style" && "Share your style preferences"}
 					</CardTitle>
 				</CardHeader>
-				<CardContent>
+				<CardContent className="min-h-[700px] space-y-20 py-12">
 					{currentKey === "basic" && (
-						<div className="grid gap-4 sm:grid-cols-2">
-							<div>
-								<label className="mb-1 block text-sm text-neutral-600">Full Name</label>
-								<Input
-									placeholder="e.g. Ada Lovelace"
-									value={data.basic.fullName}
-									onChange={(e) => update("basic", { fullName: e.target.value })}
-								/>
+						<>
+							{/* Gender Selection */}
+							<div className="space-y-8">
+								<label className="block text-center text-base text-neutral-700">
+									What's your gender? <span className="text-red-500">*</span>
+								</label>
+								<div className="flex justify-center gap-16">
+									<button
+										type="button"
+										onClick={() => update("basic", { gender: "male" })}
+										className="group flex flex-col items-center gap-3"
+									>
+										<div
+											className={`relative h-40 w-40 overflow-hidden rounded-full transition-all ${data.basic.gender === "male"
+												? "ring-4 ring-cyan-400"
+												: "ring-2 ring-transparent hover:ring-cyan-200"
+												}`}
+										>
+											<Image
+												src="/assets/gender/male.png"
+												alt="Male"
+												fill
+												className="object-cover"
+											/>
+										</div>
+										<div className="flex items-center gap-2">
+											<span className="text-sm text-neutral-700">Male</span>
+											<div
+												className={`h-5 w-5 rounded-full border-2 ${data.basic.gender === "male"
+													? "border-cyan-400 bg-cyan-400"
+													: "border-neutral-300"
+													}`}
+											>
+												{data.basic.gender === "male" && (
+													<div className="flex h-full w-full items-center justify-center">
+														<div className="h-2 w-2 rounded-full bg-white" />
+													</div>
+												)}
+											</div>
+										</div>
+									</button>
+
+									<button
+										type="button"
+										onClick={() => update("basic", { gender: "female" })}
+										className="group flex flex-col items-center gap-3"
+									>
+										<div
+											className={`relative h-40 w-40 overflow-hidden rounded-full transition-all ${data.basic.gender === "female"
+												? "ring-4 ring-purple-500"
+												: "ring-2 ring-transparent hover:ring-purple-200"
+												}`}
+										>
+											<Image
+												src="/assets/gender/female.png"
+												alt="Female"
+												fill
+												className="object-cover"
+											/>
+										</div>
+										<div className="flex items-center gap-2">
+											<span className="text-sm text-neutral-700">Female</span>
+											<div
+												className={`h-5 w-5 rounded-full border-2 ${data.basic.gender === "female"
+													? "border-purple-500 bg-purple-500"
+													: "border-neutral-300"
+													}`}
+											>
+												{data.basic.gender === "female" && (
+													<div className="flex h-full w-full items-center justify-center">
+														<div className="h-2 w-2 rounded-full bg-white" />
+													</div>
+												)}
+											</div>
+										</div>
+									</button>
+								</div>
 							</div>
-							<div>
-								<label className="mb-1 block text-sm text-neutral-600">Email</label>
-								<Input
-									type="email"
-									placeholder="ada@caf.ai"
-									value={data.basic.email}
-									onChange={(e) => update("basic", { email: e.target.value })}
-								/>
+
+							{/* Age Group Selection */}
+							<div className="space-y-6">
+								<label className="block text-center text-sm text-neutral-600">
+									What's your age group? <span className="text-red-500">*</span>
+								</label>
+								<div className="flex flex-wrap justify-center gap-3">
+									{ageGroups.map((age) => (
+										<button
+											key={age}
+											type="button"
+											onClick={() => update("basic", { ageGroup: age })}
+											className={`rounded-full border-2 px-6 py-2 text-sm transition-all ${data.basic.ageGroup === age
+												? "border-purple-500 bg-purple-500 text-white"
+												: "border-neutral-300 text-neutral-600 hover:border-purple-300"
+												}`}
+										>
+											{age}
+										</button>
+									))}
+								</div>
 							</div>
-						</div>
+
+							{/* Occupation Selection */}
+							<div className="space-y-6">
+								<label className="block text-center text-sm text-neutral-600">
+									What best describes you? <span className="text-red-500">*</span>
+								</label>
+								<div className="flex flex-wrap justify-center gap-3">
+									{occupations.map((occ) => (
+										<button
+											key={occ}
+											type="button"
+											onClick={() => update("basic", { occupation: occ })}
+											className={`rounded-full border-2 px-6 py-2 text-sm transition-all ${data.basic.occupation === occ
+												? "border-purple-500 bg-purple-500 text-white"
+												: "border-neutral-300 text-neutral-600 hover:border-purple-300"
+												}`}
+										>
+											{occ}
+										</button>
+									))}
+								</div>
+							</div>
+						</>
 					)}
 
 					{currentKey === "appearance" && (
@@ -247,19 +355,18 @@ const StyleQuizPage = () => {
 					)}
 
 					<div className="mt-8 flex items-center justify-between">
-						<Button
-							variant="secondary"
-							onClick={back}
-							disabled={currentStepIndex === 0}
-						>
-							Back
-						</Button>
+						{currentStepIndex === 0 ? (
+							<Button variant="ghost" className="text-neutral-600">
+								Skip
+							</Button>
+						) : (
+							<Button variant="secondary" onClick={back}>
+								Back
+							</Button>
+						)}
 						{currentStepIndex < steps.length - 1 ? (
-							<Button
-								onClick={next}
-								disabled={!completed[currentKey]}
-							>
-								Next
+							<Button onClick={next} disabled={!completed[currentKey]}>
+								Continue
 							</Button>
 						) : (
 							<Button
